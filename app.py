@@ -8,6 +8,7 @@ import os
 # Check if audio libraries are available
 try:
     import speech_recognition
+    import pyaudio
     VOICE_AVAILABLE = True
 except ImportError:
     VOICE_AVAILABLE = False
@@ -43,8 +44,12 @@ with col2:
 
 # Voice input
 if voice:
-    with st.spinner("Listening..."):
-        prompt = listen()
+    try:
+        with st.spinner("Listening..."):
+            prompt = listen()
+    except (AttributeError, OSError) as e:
+        st.error("🎤 Microphone not available in this environment")
+        prompt = None
 
 if prompt:
 
