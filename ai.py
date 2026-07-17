@@ -1,5 +1,13 @@
 from groq import Groq
 from config import API_KEY
+import os
+
+# Ensure API key is available
+if not API_KEY:
+    raise ValueError(
+        "GROQ_API_KEY not found. Please set it in Streamlit Secrets "
+        "(Settings > Secrets) or in your .env file locally."
+    )
 
 client = Groq(api_key=API_KEY)
 
