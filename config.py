@@ -3,13 +3,22 @@ import os
 
 load_dotenv()
 
-# Try to get from environment or Streamlit secrets
 API_KEY = os.getenv("GROQ_API_KEY")
 
-# If not found in env, try Streamlit secrets
-if not API_KEY:
+def get_api_key():
+    """Get API key from env or Streamlit secrets"""
+    global API_KEY
+    
+    # First check environment variable
+    if API_KEY:
+        return API_KEY
+    
+    # Then try Streamlit secrets
     try:
         import streamlit as st
-        API_KEY = st.secrets.get("GROQ_API_KEY")
+        if hasattr(st, 'secrets') and 'GROQ_API_KEY' in st.secrets:
+            return st.secrets['GROQ_API_KEY']
     except:
         pass
+    
+    return None

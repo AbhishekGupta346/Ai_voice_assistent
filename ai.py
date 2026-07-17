@@ -1,25 +1,25 @@
 from groq import Groq
-from config import API_KEY
+from config import get_api_key
 
 client = None
-
-def _initialize_client():
-    global client
-    if not API_KEY:
-        return False
-    try:
-        client = Groq(api_key=API_KEY)
-        return True
-    except:
-        return False
+initialized = False
 
 def ask_gemini(prompt):
-    if not API_KEY:
+    global client, initialized
+    
+    # Get API key dynamically (checks env and Streamlit secrets)
+    api_key = get_api_key()
+    
+    if not api_key:
         return "❌ API key not configured. Please add GROQ_API_KEY to Streamlit Secrets (Settings > Secrets)."
     
-    if not client:
-        if not _initialize_client():
-            return "❌ Failed to initialize API client."
+    # Initialize client only once
+    if not initialized:
+        try:
+            client = Groq(api_key=api_key)
+            initialized = True
+        except Exception as e:
+            return f"❌ Failed to initialize API client: {str(e)[:50]}"
     
     try:
         message = client.chat.completions.create(
