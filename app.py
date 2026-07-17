@@ -5,6 +5,13 @@ from tts import speak
 from speech import listen
 import os
 
+# Check if audio libraries are available
+try:
+    import speech_recognition
+    VOICE_AVAILABLE = True
+except ImportError:
+    VOICE_AVAILABLE = False
+
 st.set_page_config(
     page_title="Nova AI",
     page_icon="🤖",
@@ -28,7 +35,11 @@ with col1:
     prompt = st.chat_input("Type your message...")
 
 with col2:
-    voice = st.button("🎤 Speak")
+    if VOICE_AVAILABLE:
+        voice = st.button("🎤 Speak")
+    else:
+        st.info("💻 Microphone unavailable")
+        voice = False
 
 # Voice input
 if voice:

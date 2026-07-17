@@ -1,8 +1,12 @@
-import speech_recognition as sr
-
-recognizer = sr.Recognizer()
+try:
+    import speech_recognition as sr
+    recognizer = sr.Recognizer()
+except ImportError:
+    recognizer = None
 
 def listen():
+    if recognizer is None:
+        return ""
 
     with sr.Microphone() as source:
 
