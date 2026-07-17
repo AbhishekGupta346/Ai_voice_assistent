@@ -3,7 +3,7 @@ import os
 
 load_dotenv()
 
-API_KEY = os.getenv("GROQ_API_KEY")
+API_KEY = os.getenv("GEMINI_API_KEY")
 
 def get_api_key():
     """Get API key from env or Streamlit secrets"""
@@ -16,8 +16,8 @@ def get_api_key():
     # Then try Streamlit secrets
     try:
         import streamlit as st
-        if hasattr(st, 'secrets') and 'GROQ_API_KEY' in st.secrets:
-            return st.secrets['GROQ_API_KEY']
+        if hasattr(st, 'secrets') and 'GEMINI_API_KEY' in st.secrets:
+            return st.secrets['GEMINI_API_KEY']
     except:
         pass
     
